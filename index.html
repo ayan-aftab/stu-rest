@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 40px;
+            color: #1e293b;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
+        button {
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 35px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        td {
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td h3 {
+            color: white;
+            font-size: 14px;
+        }
+
+        tr:first-child {
+            background: #172554;
+        }
+
+        tr:not(:first-child):hover {
+            background: #eff6ff;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Student App</h1>
+    <label for="name">Enter student's name</label>
+    <input id="name" type="text" placeholder="Enter name..." required>
+    <label for="roll">Enter student's Roll number</label>
+    <input id="roll" type="text" placeholder="Enter Roll No..." required>
+    <label for="number">Enter student's Number</label>
+    <input id="number" type="number" placeholder="Enter Mobile number..." required>
+    <label for="email">Enter student's email</label>
+    <input id="email" type="email" placeholder="Enter email..." required>
+    <button id="btn" onclick="add()">Add Student</button>
+    <table cellpadding="12" border="1">
+        <tr>
+            <td id="sno">
+                <h3>S.no</h3>
+            </td>
+            <td id="sname">
+                <h3>Name</h3>
+            </td>
+            <td id="sroll">
+                <h3>Roll No.</h3>
+            </td>
+            <td id="snumber">
+                <h3>Mobile Number</h3>
+            </td>
+
+            <td id="semail">
+                <h3>Email</h3>
+            </td>
+        </tr>
+
+        <tr>
+            <td id="ssno">
+                <p></p>
+            </td>
+            <td id="ssname">
+                <p></p>
+            </td>
+            <td id="ssroll">
+                <p></p>
+            </td>
+            <td id="ssnumber">
+                <p></p>
+            </td>
+            <td id="ssemail">
+                <p></p>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        let count = 0
+        function add() {
+            let name = document.getElementById("name").value
+            let roll = document.getElementById("roll").value
+            let number = document.getElementById("number").value
+            let email = document.getElementById("email").value
+            let table = document.querySelector("table")
+            let btn = document.getElementById("btn")
+
+
+
+            if (name == "" || roll == "" || number == "" || email == "") {
+                alert("Please fill all fields")
+             
+                return
+            }
+
+            
+            count++
+            let row = table.insertRow()
+
+
+            row.insertCell(0).innerText = count
+            row.insertCell(1).innerText = name
+            row.insertCell(2).innerText = roll
+            row.insertCell(3).innerText = number
+            row.insertCell(4).innerText = email
+
+            document.getElementById("name").value = ""
+            document.getElementById("roll").value = ""
+            document.getElementById("number").value = ""
+            document.getElementById("email").value = ""
+
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
